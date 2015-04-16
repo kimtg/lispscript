@@ -79,6 +79,8 @@ Etc.:
 In a function, [lexical scoping](http://en.wikipedia.org/wiki/Lexical_scoping#Lexical_scoping) is used.
 
 ```
+> (def a 1 b 2) (list a b)
+1,2
 > ((fn (x y) (+ x y)) 1 2)
 3
 > ((fn (x) (* x 2)) 3)
