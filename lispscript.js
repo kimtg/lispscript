@@ -3,7 +3,7 @@
 // LispScript-to-JavaScript compiler
 
 lispscript = (function() {
-  var VERSION="0.0.1";
+  var VERSION="0.0.2";
 
   // detect browser
   if (typeof(window) === "undefined") {
@@ -218,21 +218,15 @@ lispscript = (function() {
   }
 
   function pr() {
-    var acc="";
     for (var i=0; i<arguments.length; i++) {
-      if(i>0) acc+=" ";
-      acc+=arguments[i];
+      if(i>0) write(" ");
+	  write(arguments[i]);
     }
-    write(acc);
   }
 
   function prn() {
-    var acc="";
-    for (var i=0; i<arguments.length; i++) {
-      if(i>0) acc+=" ";
-      acc+=arguments[i];
-    }
-    writeln(acc);
+	pr.apply(null, arguments);
+	writeln("");
   }
 
   function plus() {
