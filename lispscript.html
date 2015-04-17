@@ -8,11 +8,18 @@
   <script src="lispscript.js" type="text/javascript"></script>
 </head>
 <body>
-<a href="https://bitbucket.org/ktg/lispscript">LispScript</a> Compiler<br><br>
+<a href="https://bitbucket.org/ktg/lispscript">LispScript</a> Compiler
+<input type="button" value="Popup" onclick='javascript:window.open("lispscript.html","lispscript","width=566, height=400, resizable=yes, scrollbars=yes")'><br><br>
 Result:<br>
 <div id=result style="FONT-FAMILY: Consolas,'Courier New',Monospace,굴림체"></div><hr>
-<INPUT onclick='evalImm()' value="Immediate>" type=button>
-<INPUT style="WIDTH: 50%; FONT-FAMILY: Consolas,'Courier New',Monospace,굴림체" id=textImmediate onkeypress='if(event.which==13||event.keyCode==13)evalImm()' placeholder="Press Enter"><br><br>
+<table style="border: none">
+	<tr>
+		<td>
+			<INPUT onclick='evalImm()' value="Immediate>" type=button>
+		</td>
+		<td style="width: 100%" cellspacing="0" cellpadding="0">
+			<INPUT style="WIDTH: 100%; FONT-FAMILY: Consolas,'Courier New',Monospace,굴림체" id=textImmediate onkeypress='if(event.which==13||event.keyCode==13)evalImm()' placeholder="Press Enter"></td></tr>
+</table><br>
 <INPUT onclick='var e=document.getElementById("textareaCode");evaluateCode(e.value);e.focus()' value=Evaluate type=button>
 <INPUT onclick="clearResult()" value="Clear Result" type=button>
 <label><input type="checkbox" id="chkShowJS">Show JS</label>
