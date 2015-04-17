@@ -9,6 +9,8 @@ LispScript compiles LispScript code to JavaScript and evaluates it.
 * lispscript.js is required to run generated JavaScript code if LispScript's built-in function is used.
 * Symbol (variable) names should be valid JavaScript variable names.
 
+Try LispScript here: [LispScript Compiler](http://ktg.bitbucket.org/lispscript/lispscript.html)
+
 Try JavaScript here: [Try JavaScript](http://jsutil.sourceforge.net/tryjs.html)
 
 ## Usage (Try LispScript in a web browser) ##
