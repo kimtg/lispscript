@@ -55,7 +55,7 @@ Code:<br>
   }
 
   function evaluateCode(code) {
-   var result, jscode, result;
+   var result, jscode;
    try{
     jscode = lispscript.compile(code);
     result = html(eval.apply(null, [jscode]));
