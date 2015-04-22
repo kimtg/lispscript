@@ -436,12 +436,12 @@ lispscript = (function() {
         return parenthesize(ret);
       case "do": // (do X ..)
         var last = n.length - 1;
-        var ret="";
+        var ret="(";
         for (var i = 1; i <= last; i++) {
             ret+=compile(n[i]);
             if (i < last) ret+=", ";
         }
-        return ret;
+        return ret + ")";
       case "do/s": // (do/s X ..) ; statement
         var last = n.length - 1;
         var ret="{";
