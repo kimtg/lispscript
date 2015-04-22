@@ -3,7 +3,7 @@
 // LispScript-to-JavaScript compiler
 
 lispscript = (function() {
-  var VERSION="0.0.2";
+  var VERSION="0.0.3";
 
   // detect browser
   if (typeof(window) === "undefined") {
@@ -434,7 +434,7 @@ lispscript = (function() {
         ret+="return " + compile(n[n.length-1])+";";
         ret+="}";
         return parenthesize(ret);
-      case "begin": // (begin X ..)
+      case "do": // (do X ..)
         var last = n.length - 1;
         var ret="";
         for (var i = 1; i <= last; i++) {
@@ -442,7 +442,7 @@ lispscript = (function() {
             if (i < last) ret+=", ";
         }
         return ret;
-      case "begin/s": // (begin/s X ..) ; statement
+      case "do/s": // (do/s X ..) ; statement
         var last = n.length - 1;
         var ret="{";
         for (var i = 1; i <= last; i++) {
@@ -572,8 +572,8 @@ lispscript = (function() {
   }
 
   eval_string('(defmacro defn (name ...) (def name (fn ...)))');
-  eval_string('(defmacro when (cond ...) (if cond (begin ...)))');
-  eval_string('(defmacro when/s (cond ...) (if/s cond (begin/s ...)))');
+  eval_string('(defmacro when (cond ...) (if cond (do ...)))');
+  eval_string('(defmacro when/s (cond ...) (if/s cond (do/s ...)))');
 
   return {VERSION:VERSION, eval:eval_string, compile:compile_string, tokenize:tokenize, parse:parse, pr:pr, prn:prn, list:list, obj:obj, apply:apply, fold:fold, map:map, filter:filter, plus:plus, minus:minus, star:star, slash:slash};
 })();

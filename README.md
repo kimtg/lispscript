@@ -45,7 +45,7 @@ lispscript.eval(str); // evaluate LispScript program
 Functions and macros:
  != !== % * + ++ - -- . .get
  and at / < << <= = == === > >> >= ^ += -= *= /=
- apply begin def defmacro defn eval filter fn for if if/s js label list map new
+ apply def defmacro defn do eval filter fn for if if/s js label list map new
  not obj or pr prn read-string return try when when/s while
 Etc.:
  (list) [list literal] {object literal} "string" ; end-of-line comment
