@@ -32,12 +32,13 @@ JavaScript:<br>
 <script type="text/lispscript">
 	(defn html(s)
    (if/s (== s undefined) (return ""))
-   (. (. (. (. (. (s.toString)
-		replace (RegExp "  " "g") "&nbsp;&nbsp;")
-		replace (RegExp "<" "g") "&lt;")
-		replace (RegExp ">" "g") "&gt;")
-		replace (RegExp "\r\n" "g") "<br>")
-		replace (RegExp "\n" "g") "<br>"))
+   (. s
+		(toString)
+		(replace (RegExp "  " "g") "&nbsp;&nbsp;")
+		(replace (RegExp "<" "g") "&lt;")
+		(replace (RegExp ">" "g") "&gt;")
+		(replace (RegExp "\r\n" "g") "<br>")
+		(replace (RegExp "\n" "g") "<br>")))
 
   (def parenColors ["crimson" "orange" "green" "royalblue" "purple"])
 
@@ -65,7 +66,7 @@ JavaScript:<br>
 			(= jscode (lispscript.compile code))
 			err
 			(= result (+ "<font color=red>" err.message "</font>")))
-		(= (.get (document.getElementById "textareaJS") value) jscode)
+		(= (. (document.getElementById "textareaJS") value) jscode)
 		jscode)
 
   (defn evaluateCode (code)
@@ -77,7 +78,7 @@ JavaScript:<br>
 				(= result (html (eval.apply null [jscode]))))
 			err
 			(= result (+ "<font color=red>" err.message "</font>")))
-		(+= (.get (document.getElementById "result") innerHTML)
+		(+= (. (document.getElementById "result") innerHTML)
 			(+ "<font color=red>></font> " (highlight (html code)) "<br>"
 			"<font color=blue>"  result "</font><br>")))
 
@@ -90,11 +91,11 @@ JavaScript:<br>
 				(= result (html (eval.apply null [jscode]))))
 			err
 			(= result (+ "<font color=red>" err.message "</font>")))
-		(+= (.get (document.getElementById "result") innerHTML)
+		(+= (. (document.getElementById "result") innerHTML)
 			(+ "<font color=green>JS></font> " (highlight (html code)) "<br>"
 			"<font color=blue>"  result "</font><br>")))
 
-  (defn clearResult () (= (.get (document.getElementById "result") innerHTML) ""))
+  (defn clearResult () (= (. (document.getElementById "result") innerHTML) ""))
 
 	(defn examples ()
 		(evaluateCode "lispscript.VERSION"))
@@ -105,7 +106,7 @@ JavaScript:<br>
 		(e.focus))
 
   (examples)
-  (. (document.getElementById "textImmediate") focus)
+  (. (document.getElementById "textImmediate") (focus))
 </script>
 </body>
 </html>

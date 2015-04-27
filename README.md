@@ -43,9 +43,9 @@ lispscript.eval(str); // evaluate LispScript program
 ## Reference ##
 ```
 Functions and macros:
- != !== % * + ++ - -- . .get
+ != !== % * + ++ - -- .
  and at / < << <= = == === > >> >= ^ += -= *= /=
- apply def defmacro defn do eval filter fn for if if/s js label list map new
+ apply def defmacro defn do eval filter fn for if if/s instanceof js label list map new
  not obj or pr prn read-string return try when when/s while
 Etc.:
  (list) [list literal] {object literal} "string" ; end-of-line comment
@@ -139,7 +139,7 @@ undefined
 ```
 > (at (list 1 2 3) 1)
 4
-> (.get [1 2 3] length)
+> (. [1 2 3] length)
 3
 ```
 
@@ -149,7 +149,7 @@ undefined
 { one: 1, two: 2 }
 > (at (obj "one" 1 "two" 2) "one")
 4
-> (.get {"one" 1 "two" 2} one)
+> (. {"one" 1 "two" 2} one)
 3
 ```
 
@@ -165,17 +165,18 @@ undefined
 LispScript
 ```
 > (alert "Hello") ; call an arbitrary function
-> (. Math random) ; class's static method
+> (. Math (random)) ; class's static method
 > (Math.random)
+> ((. Math random))
 0.4780254852371699
-> (. Math floor 1.5)
+> (. Math (floor 1.5))
 > (Math.floor 1.5)
 1
-> (.get "abc" length) ; access field
+> (. "abc" length) ; access field
 3
 > (def a (new Array)) ; or (def a [])
-  (. a push 3)
-  (. a push 4)
+  (. a (push 3))
+  (. a (push 4))
   a
 3,4
 > (js "1+2+3") ; evaluate arbitrary JavaScript code

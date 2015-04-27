@@ -3,7 +3,7 @@
 // LispScript-to-JavaScript compiler
 
 lispscript = (function() {
-  var VERSION="0.0.3";
+  var VERSION="0.1.0";
 
   // detect browser
   if (typeof(window) === "undefined") {
@@ -283,12 +283,12 @@ lispscript = (function() {
       }
       return ret;
     } else {
-      if (body in vars) return vars[body]; else return body;
+      if (vars.hasOwnProperty(body) && body in vars) return vars[body]; else return body;
     }
   }
 
   function macroexpand(n) {
-    if (n[0] in macros) { // compile macro
+    if (macros.hasOwnProperty(n[0]) && n[0] in macros) { // compile macro
       var macro = macros[n[0]];
       var macrovars = {};
       var argsyms = macro[0];
@@ -459,14 +459,6 @@ lispscript = (function() {
           }
           ret+=n2.join(",")+")";
           return parenthesize(ret);
-      case ".": // (. Math floor 1.5)
-        var ret = compile(n[1])+"." + n[2] + "(";
-        var n2 = n.slice(3);
-        for(var i=0;i<n2.length;i++) {
-          n2[i]=compile(n2[i]);
-        }
-        ret+=n2.join(",")+")";
-        return ret;
       case "list":
         var ret = "[";
         var n2 = n.slice(1);
@@ -478,8 +470,12 @@ lispscript = (function() {
         return ret;
       case "at": // ([] "abc" "length") ; access field
         return compile(n[1])+"["+compile(n[2])+"]";
-      case ".get": // (.get "abc" length) ; access field
-        return compile(n[1])+"."+n[2];
+      case ".": // (. "abc" length ...) (. Math (floor 1.5)); access field or method, chainable
+        var ret=compile(n[1]);
+        for (var i=2; i<n.length; i++) {
+          ret += "." + compile(n[i]);
+        }
+        return parenthesize(ret);
       case "try": // (try TRY-EXPR CATCH-VAR CATCH-EXPR [FINALLY-EXPR ..])
 		var ret = "try {" + compile(n[1]) + "}\ncatch (" + compile(n[2]) + ") {\n" + compile(n[3]) + "}";
 		if (n.length >= 5) {
@@ -495,7 +491,7 @@ lispscript = (function() {
         macros[n[1]] = [n[2], n[3]];
         return "";
       default: // (func ARGUMENT ..) ; general function
-        if (n[0] in macros) { // compile macro
+        if (macros.hasOwnProperty(n[0]) && n[0] in macros) { // compile macro
           return compile(macroexpand(n));
         } else {
           var ret = compile(n[0])+"(";
