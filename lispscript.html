@@ -20,12 +20,15 @@ Result:<br>
 		<td style="width: 100%" cellspacing="0" cellpadding="0">
 			<INPUT style="WIDTH: 100%; FONT-FAMILY: Consolas,'Courier New',Monospace,굴림체" id=textImmediate onkeypress='if(event.which==13||event.keyCode==13)evalImm()' placeholder="Press Enter"></td></tr>
 </table><br>
-<INPUT onclick='var e=document.getElementById("textareaCode");evaluateCode(e.value);e.focus()' value=Evaluate type=button>
-<INPUT onclick="clearResult()" value="Clear Result" type=button>
-<label><input type="checkbox" id="chkShowJS">Show JS</label>
+LispScript Code:<br>
+<INPUT type=button value="Run" onclick='var e=document.getElementById("textareaCode");evaluateCode(e.value);e.focus()'>
+<INPUT type=button value="Compile" onclick='var e=document.getElementById("textareaCode");compileCode(e.value);e.focus()'>
+<INPUT type=button value="Clear Result" onclick="clearResult()" >
 <br>
-Code:<br>
-<TEXTAREA id=textareaCode rows=20 cols=80 style="WIDTH: 100%; FONT-FAMILY: Consolas,'Courier New',Monospace,굴림체"></TEXTAREA> <br>
+<TEXTAREA id=textareaCode rows=20 cols=80 style="WIDTH: 100%; FONT-FAMILY: Consolas,'Courier New',Monospace,굴림체"></TEXTAREA><br><br>
+JavaScript:<br>
+<INPUT type=button value="Run" onclick='var e=document.getElementById("textareaJS");evaluateJS(e.value);e.focus()'>
+<TEXTAREA id=textareaJS rows=20 cols=80 style="WIDTH: 100%; FONT-FAMILY: Consolas,'Courier New',Monospace,굴림체"></TEXTAREA><br>
 <script type="text/lispscript">
 	(defn html(s)
    (if/s (== s undefined) (return ""))
@@ -55,18 +58,40 @@ Code:<br>
   (defn pre (s)
    (+ "<pre" ">" (s.toString) "<" "/pre>"))
 
+	(defn compileCode (code)
+		(def result)
+		(def jscode)
+		(try
+			(= jscode (lispscript.compile code))
+			err
+			(= result (+ "<font color=red>" err.message "</font>")))
+		(= (.get (document.getElementById "textareaJS") value) jscode)
+		jscode)
+
   (defn evaluateCode (code)
 		(def result)
 		(def jscode)
 		(try
 			(do/s
-				(def jscode (lispscript.compile code))
-				(def result (html (eval.apply null [jscode]))))
+				(= jscode (compileCode code))
+				(= result (html (eval.apply null [jscode]))))
 			err
 			(= result (+ "<font color=red>" err.message "</font>")))
 		(+= (.get (document.getElementById "result") innerHTML)
-			(+ "<font color=red>></font> " (highlight (html code)) "<br>" 
-			(if (.get (document.getElementById"chkShowJS") checked) (+ "<font color=green>JS></font> " (highlight (html jscode))) "")
+			(+ "<font color=red>></font> " (highlight (html code)) "<br>"
+			"<font color=blue>"  result "</font><br>")))
+
+  (defn evaluateJS (code)
+		(def result)
+		(def jscode)
+		(try
+			(do/s
+				(= jscode code)
+				(= result (html (eval.apply null [jscode]))))
+			err
+			(= result (+ "<font color=red>" err.message "</font>")))
+		(+= (.get (document.getElementById "result") innerHTML)
+			(+ "<font color=green>JS></font> " (highlight (html code)) "<br>"
 			"<font color=blue>"  result "</font><br>")))
 
   (defn clearResult () (= (.get (document.getElementById "result") innerHTML) ""))
