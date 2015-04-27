@@ -26,57 +26,61 @@ Result:<br>
 <br>
 Code:<br>
 <TEXTAREA id=textareaCode rows=20 cols=80 style="WIDTH: 100%; FONT-FAMILY: Consolas,'Courier New',Monospace,굴림체"></TEXTAREA> <br>
-<script type="text/javascript">
-  function html(s) {
-   if(s==undefined) return "";
-   return s.toString().replace(/  /g,"&nbsp;&nbsp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/\r\n/g,"<br>").replace(/\n/g,"<br>");
-  }
+<script type="text/lispscript">
+	(defn html(s)
+   (if/s (== s undefined) (return ""))
+   (. (. (. (. (. (s.toString)
+		replace (RegExp "  " "g") "&nbsp;&nbsp;")
+		replace (RegExp "<" "g") "&lt;")
+		replace (RegExp ">" "g") "&gt;")
+		replace (RegExp "\r\n" "g") "<br>")
+		replace (RegExp "\n" "g") "<br>"))
 
-  var parenColors=["crimson","orange","green","royalblue","purple"];
+  (def parenColors ["crimson" "orange" "green" "royalblue" "purple"])
 
-  function highlight(s) {
-    var ret="";
-    var parenLevel=-1;
-    for (var i=0; i<s.length; i++) {  
-      var c=s.charAt(i);
-      if (c == "(") {
-        parenLevel = (parenLevel + 1) % parenColors.length;
-        ret+=c.fontcolor(parenColors[parenLevel]);    
-      } else if (c == ")") {
-        ret+=c.fontcolor(parenColors[parenLevel]);
-        parenLevel = (parenLevel + parenColors.length - 1) % parenColors.length;
-      } else ret+=c;
-    }
-    return ret;
-  }
+  (defn highlight (s)
+    (def ret ""
+			parenLevel -1)
+    (for (def i 0) (< i s.length) (++ i)
+      (def c (s.charAt i))
+      (if (== c "(") (do
+											(= parenLevel (% (+ parenLevel 1) parenColors.length))
+											(+= ret (c.fontcolor (at parenColors parenLevel))))
+				(if (== c ")") (do
+												(+= ret (c.fontcolor (at parenColors parenLevel)))
+												(= parenLevel (% (+ parenLevel parenColors.length -1) parenColors.length)))
+					(+= ret c))))
+    ret)
 
-  function pre(s) {
-   return "<pre"+">"+s.toString()+"<"+"/pre>";
-  }
+  (defn pre (s)
+   (+ "<pre" ">" (s.toString) "<" "/pre>"))
 
-  function evaluateCode(code) {
-   var result, jscode;
-   try{
-    jscode = lispscript.compile(code);
-    result = html(eval.apply(null, [jscode]));
-   }catch (err) {
-    result = "<font color=red>" + err.message + "</font>";
-   }
-   document.getElementById('result').innerHTML +=  "<font color=red>></font> " + highlight(html(code)) + "<br>" + (document.getElementById('chkShowJS').checked ? "<font color=green>JS></font> " + highlight(html(jscode)) : "") + "<font color=blue>" + result + "</font><br>";
-  }
+  (defn evaluateCode (code)
+		(def result)
+		(def jscode)
+		(try
+			(do/s
+				(def jscode (lispscript.compile code))
+				(def result (html (eval.apply null [jscode]))))
+			err
+			(= result (+ "<font color=red>" err.message "</font>")))
+		(+= (.get (document.getElementById "result") innerHTML)
+			(+ "<font color=red>></font> " (highlight (html code)) "<br>" 
+			(if (.get (document.getElementById"chkShowJS") checked) (+ "<font color=green>JS></font> " (highlight (html jscode))) "")
+			"<font color=blue>"  result "</font><br>")))
 
-  function clearResult() { document.getElementById('result').innerHTML = ""; }
+  (defn clearResult () (= (.get (document.getElementById "result") innerHTML) ""))
 
-  function examples() {
-   evaluateCode('lispscript.VERSION');
-  }
+	(defn examples ()
+		(evaluateCode "lispscript.VERSION"))
 
-  function evalImm(){
-    var e=document.getElementById("textImmediate");evaluateCode(e.value);e.focus()
-  }
+  (defn evalImm ()
+    (def e (document.getElementById "textImmediate"))
+		(evaluateCode e.value)
+		(e.focus))
 
-  examples();
-  document.getElementById("textImmediate").focus();
+  (examples)
+  (. (document.getElementById "textImmediate") focus)
 </script>
 </body>
 </html>
