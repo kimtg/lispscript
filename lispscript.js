@@ -3,7 +3,7 @@
 // LispScript-to-JavaScript compiler
 
 lispscript = (function() {
-  var VERSION="0.1.0";
+  var VERSION="0.1.1";
 
   // detect browser
   if (typeof(window) === "undefined") {
@@ -583,7 +583,7 @@ if (typeof(window) === "undefined") {
     rl.setPrompt('> ');
     rl.on('line', function(line) {
       try{
-        lispscript.prn(lispscript.eval(line));
+				console.log(lispscript.eval(line)); // pretty print
       }catch (err) {
         lispscript.prn(err);
       }
