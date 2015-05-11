@@ -141,7 +141,7 @@ undefined
 4
 > (. [1 2 3] length)
 3
-> (def a (list 2 4)) (foreach i a (pr i (at a i) ""))
+> (def a [2 4]) (foreach i a (pr i (at a i) ""))
 0 2 1 4
 ```
 
