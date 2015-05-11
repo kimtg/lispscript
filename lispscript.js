@@ -3,7 +3,7 @@
 // LispScript-to-JavaScript compiler
 
 lispscript = (function() {
-  var VERSION="0.1.2";
+  var VERSION="0.1.3";
 
   // detect browser
   if (typeof(window) === "undefined") {
@@ -406,6 +406,16 @@ lispscript = (function() {
           ret += compile(n[i])+";\n";
         }
         ret += "}";
+        return ret;
+      case "foreach": // (for KEY CONTAINER EXPR ..) ; for in statement
+        var len = n.length;
+        var key = compile(n[1]);
+        var container = compile(n[2]);
+        var ret = "for(var "+key+" in "+container+"){if ("+container+".hasOwnProperty("+key+")) {\n";
+        for (var i=3; i<len; i++) {
+          ret += compile(n[i])+";\n";
+        }
+        ret += "}}";
         return ret;
       case "while": // (while CONDITION EXPR ..)
         var cond = compile(n[1]);
