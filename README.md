@@ -11,7 +11,7 @@ LispScript compiles LispScript code to JavaScript and evaluates it.
 
 Try LispScript here: [LispScript Compiler](http://ktg.bitbucket.org/lispscript/lispscript.html)
 
-Try JavaScript here: [Try JavaScript](http://jsutil.sourceforge.net/tryjs.html)
+Try JavaScript here: [Try JavaScript](https://kimtg.github.io/tryjs.html)
 
 ## Usage (Try LispScript in a web browser) ##
 Open lispscript.html.
